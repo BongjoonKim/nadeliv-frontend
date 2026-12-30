@@ -75,6 +75,7 @@ const en: PolicyDocument = {
         "Google: Analytics (usage measurement) and AdSense (website advertising).",
         "PostHog: product analytics.",
         "Naver Maps and Kakao Maps: map display and place search. Your search text and map viewport are sent to them to return results.",
+        "Google Maps Platform: destination search and map preview when you create a travel project. Your search text is sent to Google to return place suggestions.",
         "YouTube Data API: used to fetch public video information for destination guides. No account data is sent.",
         "Apple: TestFlight and App Store distribution of the iOS app, and crash reports if you opted in with Apple.",
       ],

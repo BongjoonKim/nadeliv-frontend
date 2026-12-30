@@ -44,6 +44,7 @@ import TravelSchedules from "./TravelSchedules";
 import { countScheduleItems } from "./TravelSchedules/scheduleUtils";
 import DashboardCustomize from "./DashboardCustomize";
 import { getTravelProjectColor } from "../common/TravelProjectThumb";
+import { buildGoogleMapsUrl } from "../../../../utils/googleMaps";
 
 export interface TravelDashboardProps {}
 
@@ -537,10 +538,19 @@ function TravelDashboard(props: TravelDashboardProps) {
           </div>
           <h1 className="dash-hero-title">{travel.title}</h1>
           {travel.destination && (
-            <p className="dash-hero-destination">
+            <a
+              className="dash-hero-destination"
+              href={buildGoogleMapsUrl(
+                travel.destination,
+                travel.destinationPlace?.placeId
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open in Google Maps"
+            >
               <MapPin size={14} />
               {travel.destination}
-            </p>
+            </a>
           )}
         </div>
       </div>
@@ -772,11 +782,17 @@ const StyledTravelDashboard = styled.div`
   }
 
   .dash-hero-destination {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 5px;
     font-size: 14px;
     color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+
+    &:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
   }
 
   /* Stats — 한 줄 최대 4개, 넘치면 다음 줄로 */

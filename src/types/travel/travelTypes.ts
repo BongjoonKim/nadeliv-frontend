@@ -83,6 +83,15 @@ export interface TravelDashboardItem {
   visible: boolean;
 }
 
+// 목적지 위치 — Google Places 자동완성으로 선택한 장소 (자유 입력만 했으면 없음)
+export interface DestinationPlace {
+  placeId: string;
+  name: string;
+  address?: string;
+  lat?: number;
+  lng?: number;
+}
+
 // Main Travel Response
 export interface TravelResponse {
   id: string;
@@ -94,6 +103,7 @@ export interface TravelResponse {
   startDate?: string;
   endDate?: string;
   destination?: string;
+  destinationPlace?: DestinationPlace;
   tags?: string[];
   schedules?: TravelSchedule[];
   channelIds?: string[];
@@ -127,6 +137,7 @@ export interface TravelCreateRequest {
   startDate?: string;
   endDate?: string;
   destination?: string;
+  destinationPlace?: DestinationPlace;
   tags?: string[];
   dashboardItems?: TravelDashboardItem[];
 }
@@ -140,6 +151,7 @@ export interface TravelUpdateRequest {
   startDate?: string;
   endDate?: string;
   destination?: string;
+  destinationPlace?: DestinationPlace;
   tags?: string[];
   dashboardItems?: TravelDashboardItem[];
 }

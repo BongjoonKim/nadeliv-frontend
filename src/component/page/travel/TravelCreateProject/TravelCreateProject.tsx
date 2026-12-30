@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import styled, { keyframes } from "styled-components";
 import { Container } from "@chakra-ui/react";
 import {
-  MapPin,
   Calendar,
   Tag,
   Eye,
@@ -15,6 +14,7 @@ import {
 } from "lucide-react";
 import { useCreateTravel } from "../../../../hooks/useTravelQueries";
 import { DEFAULT_DASHBOARD_ITEMS } from "../../../../constants/travelDashboardItems";
+import DestinationField from "./DestinationField";
 import {
   TravelCreateRequest,
   TravelVisibility,
@@ -144,21 +144,14 @@ function TravelCreateProject(props: TravelCreateProjectProps) {
             <span className="char-count">{form.title.length}/100</span>
           </div>
 
-          {/* Destination */}
-          <div className="form-group">
-            <label className="form-label">
-              <MapPin size={14} />
-              Destination
-            </label>
-            <input
-              type="text"
-              name="destination"
-              className="form-input"
-              placeholder="e.g. Tokyo, Paris, London"
-              value={form.destination || ""}
-              onChange={handleChange}
-            />
-          </div>
+          {/* Destination — Google Places 자동완성으로 지도 위치에 연결 */}
+          <DestinationField
+            value={form.destination || ""}
+            place={form.destinationPlace}
+            onChange={(destination, destinationPlace) =>
+              setForm((prev) => ({ ...prev, destination, destinationPlace }))
+            }
+          />
 
           {/* Dates */}
           <div className="form-row">
